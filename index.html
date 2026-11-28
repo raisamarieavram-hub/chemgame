@@ -1,110 +1,102 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChemDaily</title>
+<title>ChemDaily · Microscope</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#fff;background:linear-gradient(160deg,#1b1464,#2f6fed 60%,#12c2e9);display:flex;justify-content:center}
-main{width:100%;max-width:560px;padding:16px;text-align:center}
-.atom{width:110px;height:110px;animation:sp 8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-h1{margin:4px 0 0;font-size:2rem}
-.sub{opacity:.85;margin-bottom:12px}
-.card{background:#ffffff22;backdrop-filter:blur(8px);border:1px solid #fff4;border-radius:20px;padding:18px;text-align:left}
-.bar{height:10px;background:#0003;border-radius:6px;overflow:hidden;margin-bottom:12px}
-.bar i{display:block;height:100%;background:#ffd23f;transition:width .4s}
-.badge{display:inline-block;padding:4px 10px;border-radius:12px;font-weight:700;font-size:.85rem;background:#ffd23f;color:#222}
-.ico{font-size:3rem;text-align:center;margin:6px 0}
-h3{font-size:1.3rem;margin:8px 0}
-input{width:100%;font-size:1.2rem;padding:14px;border-radius:14px;border:0;outline:0}
-button{margin:10px 6px 0 0;font-size:1.05rem;padding:12px 20px;border:0;border-radius:14px;background:#ffd23f;color:#222;font-weight:700}
-button.g{background:#fff4;color:#fff}
-.ok{color:#9dffb0;font-weight:700}.bad{color:#ffb3b3;font-weight:700}
-li{margin:4px 0}
-.c{position:fixed;top:-40px;font-size:1.6rem;animation:f 3s linear forwards;pointer-events:none}
-@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
+body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#e9edf5;background:radial-gradient(circle at 50% 0,#14304a,#07090f 60%) #07090f;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:18px 16px 40px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px}
+h1{font:italic 400 1.9rem Georgia,serif;margin:0;letter-spacing:.5px}
+.sub{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:#8fa3bd;margin:4px 0 12px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.dots i{width:22px;height:5px;border-radius:3px;background:#ffffff22}
+.scope{position:relative;width:min(76vw,300px);aspect-ratio:1;margin:14px auto;border-radius:50%;padding:8px;background:conic-gradient(#555,#e5e7eb,#666,#d1d5db,#555);box-shadow:0 0 60px #2f8fff44,0 10px 30px #000a}
+.field{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#12304a,#040810);box-shadow:inset 0 0 40px #000}
+.field::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 20% 30%,#7dd3fc22 0 6px,#0000 7px),radial-gradient(circle at 70% 60%,#7dd3fc1a 0 9px,#0000 10px),radial-gradient(circle at 40% 80%,#fff1 0 5px,#0000 6px);animation:dr 12s linear infinite}
+@keyframes dr{to{transform:translate(30px,-20px) rotate(8deg)}}
+.field::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff2,#fff2) 50% 0/1px 100% no-repeat,linear-gradient(#fff2,#fff2) 0 50%/100% 1px no-repeat;border-radius:50%}
+.field svg{position:absolute;inset:8%;width:84%;height:84%;animation:foc 1.2s ease-out}
+@keyframes foc{from{filter:blur(16px);transform:scale(.5);opacity:0}}
+.hud{position:absolute;bottom:14px;left:0;right:0;font-size:.7rem;letter-spacing:2px;color:#9fe8ff;z-index:2}
+.none{position:absolute;inset:0;display:grid;place-items:center;color:#8fa3bd;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+.spin{animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pul{animation:pu 1.6s ease-in-out infinite alternate}@keyframes pu{to{transform:scale(1.25)}}
+.tag{display:inline-block;margin:4px 0;padding:5px 14px;border:1px solid;border-radius:20px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase}
+h3{font:400 1.35rem Georgia,serif;margin:10px 0}
+.slide{position:relative;margin:10px 0;padding:22px 14px 14px;border-radius:12px;background:linear-gradient(#ffffff1c,#ffffff0a);border:1px solid #ffffff33;box-shadow:inset 0 0 20px #7dd3fc22}
+.slide b{position:absolute;top:6px;left:12px;font-size:.6rem;letter-spacing:3px;color:#8fa3bd;font-weight:400}
+input{width:100%;font-size:1.15rem;padding:12px;border-radius:8px;border:1px dashed #7dd3fc88;background:#0006;color:#fff;outline:0;text-align:center}
+button{margin:6px 4px 0;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;padding:12px 22px;border:1px solid #e8c27a;border-radius:30px;background:#e8c27a;color:#1a1305;font-weight:700}
+button.g{background:none;color:#e8c27a}
+.msg{font-size:.85rem;color:#8fa3bd;min-height:1.2em}
+ul{list-style:none;padding:0;text-align:left;margin:10px 0;font-size:.9rem}
+li{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #ffffff14}
+.i{color:#8fa3bd;font-size:.85rem;text-align:left}
 </style></head><body><main>
-<svg class="atom" viewBox="-50 -50 100 100" fill="none" stroke="#fff" stroke-width="2">
-<ellipse rx="45" ry="16"/><ellipse rx="45" ry="16" transform="rotate(60)"/><ellipse rx="45" ry="16" transform="rotate(120)"/>
-<circle r="8" fill="#ffd23f" stroke="none"/><circle cx="45" r="4" fill="#fff" stroke="none"/><circle cx="-22" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="-22" cy="-39" r="4" fill="#fff" stroke="none"/></svg>
-<h1>ChemDaily</h1><div class="sub">10 questions · EB Chemistry · <span id="d"></span></div>
-<div class="card" id="g">Loading…</div>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#e8c27a" stroke-width="2.5" stroke-linecap="round"><rect x="15" y="3" width="8" height="18" rx="2" transform="rotate(25 19 12)"/><path d="M26 14c8 4 8 16-2 18"/><path d="M8 36h24M12 29h10"/></svg><h1>ChemDaily</h1></div>
+<div class="sub">European Baccalaureate · <span id="d"></span></div>
+<div class="dots" id="dots"></div>
+<div class="scope"><div class="field" id="f"><div class="none">Insert sample</div></div><div class="hud" id="mag">×40 · FOCUS</div></div>
+<div id="g"></div>
 </main>
 <script>
-const ICO=["🧬","⛓️","🧂","🔗","🧫","🔥","🔬","🌀","☢️","⚛️"];
-// each: [topic, question, "answer|synonym:points;...", info]
-const B=[
-[["Biochemistry","Name a type of biological macromolecule","protein|proteins:1;carbohydrate|carbohydrates|polysaccharide:2;lipid|lipids|fat:3;nucleic acid|nucleic acids|dna|rna:3","The four classes are proteins, carbohydrates, lipids and nucleic acids."],
-["Matter","Name a state of matter","solid:1;liquid:1;gas:1;plasma:4;bose-einstein condensate:9","Plasma is an ionised gas, common in stars."],
-["Lab","Name a piece of lab glassware","beaker:1;test tube:1;conical flask|erlenmeyer flask|erlenmeyer:2;burette:3;pipette:3;volumetric flask:4;condenser:5","A burette delivers precise volumes in titrations."]],
-[["Organic","Name a functional group","alcohol|hydroxyl:1;carboxylic acid|carboxyl:2;amine|amino:3;ketone:4;aldehyde:4;ester:5;amide:6","The functional group decides how an organic molecule reacts."],
-["Organic","Name an alkane","methane:1;ethane:1;propane:1;butane:2;pentane:3;hexane:3;octane:3","Alkanes have the formula CnH2n+2."],
-["Polymers","Name a polymer","polyethylene|polythene:1;pvc|polyvinyl chloride:2;nylon:2;polystyrene:3;polypropylene:3;teflon|ptfe:4","Polymers are long chains built from monomers."]],
-[["Periodic table","Name an alkali metal","sodium:1;potassium:1;lithium:2;rubidium:6;caesium|cesium:7;francium:9","Group 1 metals react more violently with water going down the group."],
-["Periodic table","Name a noble gas","helium:1;neon:1;argon:1;krypton:4;xenon:4;radon:5;oganesson:10","Noble gases have full outer shells, so they rarely react."],
-["Periodic table","Name a halogen","chlorine:1;fluorine:2;bromine:2;iodine:2;astatine:8;tennessine:10","Halogens are group 17 and need one electron to fill their shell."]],
-[["Bonding","Name a type of bond or intermolecular force","ionic|ionic bond:1;covalent|covalent bond:1;metallic|metallic bond:2;hydrogen bond|hydrogen bonding:2;van der waals|london forces|dispersion forces:4;dipole-dipole|dipole dipole:4;dative bond|coordinate bond:6","Ionic bonds transfer electrons, covalent bonds share them."],
-["Bonding","Name a molecular shape (VSEPR)","tetrahedral:1;linear:2;bent|v-shaped:2;trigonal planar:3;trigonal pyramidal:3;octahedral:4;trigonal bipyramidal:6;square planar:7","Shape depends on bonding and lone pairs of electrons around the central atom."],
-["Bonding","Name a compound with ionic bonding","sodium chloride|nacl|salt:1;magnesium oxide|mgo:3;calcium carbonate|caco3:3;potassium chloride|kcl:3;calcium chloride:4;lithium fluoride:6","Ionic compounds form a lattice of oppositely charged ions."]],
-[["Acids & bases","Name a strong acid","hydrochloric acid|hcl:1;sulfuric acid|sulphuric acid|h2so4:1;nitric acid|hno3:1;hydrobromic acid|hbr:5;hydroiodic acid|hi:6;perchloric acid|hclo4:8","Strong acids dissociate completely in water."],
-["Acids & bases","Name an acid-base indicator","litmus:1;universal indicator:2;phenolphthalein:2;methyl orange:3;bromothymol blue:5;methyl red:6","Indicators change colour at a certain pH range."],
-["Redox","Name an oxidising agent","oxygen|o2:1;chlorine|cl2:3;hydrogen peroxide|h2o2:3;potassium permanganate|kmno4|permanganate:3;potassium dichromate|dichromate:4;nitric acid:5;ozone|o3:5","An oxidising agent gains electrons and is itself reduced."]],
-[["Kinetics","Name a factor that affects reaction rate","temperature:1;concentration:1;catalyst:2;surface area:2;pressure:3;light:6","Collision theory: more frequent, more energetic collisions mean a faster reaction."],
-["Equilibrium","Name a change that can shift an equilibrium","temperature:1;pressure:2;concentration:2;volume:4","Le Chatelier: the system opposes the change. A catalyst does not shift it."],
-["Thermochemistry","Name a thermodynamic quantity","enthalpy:1;entropy:2;gibbs free energy|gibbs energy|gibbs:3;internal energy:4;heat capacity|specific heat capacity:4;lattice enthalpy:7","Reactions are spontaneous when Gibbs free energy change is negative."]],
-[["Analysis","Name an analytical technique","titration:2;chromatography:1;mass spectrometry|mass spec:3;infrared spectroscopy|ir spectroscopy|ir:3;nmr|nuclear magnetic resonance:3;uv-vis spectroscopy|uv vis:5;atomic absorption spectroscopy|aas:7;x-ray crystallography:7","Spectroscopy uses light or radiation to reveal structure."],
-["Analysis","Name a separation technique","filtration:1;distillation:1;chromatography:2;evaporation|crystallisation|crystallization:2;fractional distillation:3;decanting:3;centrifugation:4","Each technique uses a different physical property."],
-["Organic","Name a type of isomerism","structural isomerism|structural:2;geometric|cis-trans|cis trans:3;optical|enantiomerism|stereoisomerism:3;chain isomerism|chain:4;positional isomerism|positional:4;functional group isomerism|functional group:5","Isomers share a molecular formula but have different structures."]],
-[["Atomic structure","Name a type of atomic orbital","s|s orbital:1;p|p orbital:1;d|d orbital:2;f|f orbital:4","Each orbital type holds electrons in a different 3D region."],
-["Periodic table","Name a block of the periodic table","s block|s-block:1;p block|p-block:1;d block|d-block:2;f block|f-block:4","Blocks are named after the orbital being filled."],
-["Atomic structure","Name a rule for filling electron orbitals","aufbau principle|aufbau:2;hund's rule|hunds rule|hund:3;pauli exclusion principle|pauli exclusion|pauli:3","Electrons fill lowest energy first, singly before pairing."]],
-[["Nuclear","Name a type of radioactive decay","alpha|alpha decay:1;beta|beta decay:1;gamma|gamma decay:2;positron emission|beta plus:7;electron capture:8","Unstable nuclei emit radiation to become more stable."],
-["Quantum","Name a quantum number","principal|principal quantum number|n:2;spin|spin quantum number|ms:4;angular momentum|azimuthal|l:4;magnetic|magnetic quantum number|ml:5","Four quantum numbers describe each electron in an atom."],
-["Isotopes","Name an isotope","carbon-14|c-14:1;carbon-12|c-12:2;deuterium|hydrogen-2:2;tritium|hydrogen-3:3;uranium-235|u-235:3;iodine-131:6;cobalt-60:7","Isotopes have the same protons but different neutrons."]],
-[["Subatomic","Name a subatomic particle","proton:1;neutron:1;electron:1;quark|quarks:7;positron:8;neutrino:9","Protons and neutrons are made of quarks."],
-["Particles","Name a type of quark","up|up quark:6;down|down quark:6;strange|strange quark:8;charm|charm quark:9;top|top quark:9;bottom|bottom quark:9","A proton is two up quarks and one down quark."],
-["Physics","Name a fundamental force","gravity|gravitational:1;electromagnetic|electromagnetism:1;strong force|strong nuclear|strong:4;weak force|weak nuclear|weak:5","The strong force holds the nucleus together."]]
-];
+const T=[{n:"Macromolecule",m:"×100",c:"#5eead4",t:"Common find",e:"🧬"},{n:"Molecule",m:"×1,000",c:"#7dd3fc",t:"Uncommon",e:"🧪"},{n:"Cell",m:"×10,000",c:"#a7f3a0",t:"Rare",e:"🦠"},{n:"Atom",m:"×1,000,000",c:"#e8c27a",t:"Deep cut",e:"⚛️"},{n:"Electron",m:"×∞",c:"#ff9bf5",t:"One in a million",e:"✨"}];
+const tier=p=>p<=2?0:p<=4?1:p<=6?2:p<=8?3:4;
+function sp(t){const c=T[t].c;
+if(t==0){const P=[...Array(15)].map((_,k)=>[28+k*11,100+Math.sin(k*.9)*32]);
+return `<svg viewBox="0 0 200 200"><polyline points="${P.join(" ")}" fill="none" stroke="${c}" stroke-width="3" opacity=".6"/>${P.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${k%3?c:"#fff"}"/>`).join("")}</svg>`}
+if(t==1){const h=[...Array(6)].map((_,k)=>[100+Math.cos(k*Math.PI/3)*42,100+Math.sin(k*Math.PI/3)*42]);
+return `<svg viewBox="0 0 200 200"><polygon points="${h.join(" ")}" fill="none" stroke="${c}" stroke-width="3"/><path d="M142 100H175M58 100H25" stroke="${c}" stroke-width="3"/>${h.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${c}"/>`).join("")}<circle cx="178" cy="100" r="13" fill="#fff"/><circle cx="22" cy="100" r="13" fill="#f87171"/></svg>`}
+if(t==2)return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="80" ry="68" fill="${c}22" stroke="${c}" stroke-width="3"/><circle cx="92" cy="94" r="26" fill="${c}" opacity=".8"/><circle cx="92" cy="94" r="10" fill="#fff"/><ellipse cx="146" cy="124" rx="14" ry="7" fill="#fff6"/><ellipse cx="54" cy="128" rx="12" ry="6" fill="#fff6"/><ellipse cx="140" cy="66" rx="10" ry="5" fill="#fff6"/></svg>`;
+if(t==3)return `<svg viewBox="-50 -50 100 100" fill="none" stroke="${c}" stroke-width="1.2"><g class="spin"><ellipse rx="42" ry="14"/><ellipse rx="42" ry="14" transform="rotate(60)"/><ellipse rx="42" ry="14" transform="rotate(120)"/><circle r="8" fill="${c}" stroke="none"/><circle cx="42" r="3.5" fill="#fff" stroke="none"/><circle cx="-21" cy="36" r="3.5" fill="#fff" stroke="none"/><circle cx="-21" cy="-36" r="3.5" fill="#fff" stroke="none"/></g></svg>`;
+return `<svg viewBox="-50 -50 100 100"><defs><radialGradient id="gl"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffd0fb"/><stop offset="1" stop-color="#ff9bf5" stop-opacity="0"/></radialGradient></defs><circle r="42" fill="url(#gl)" class="pul"/><circle r="28" fill="none" stroke="#ff9bf5" stroke-width=".8" class="pul"/><circle r="6" fill="#fff"/></svg>`}
+// fallback: [topic, question, "answer|synonym:points;...", info]
+const B=[["Biochemistry","Name a type of biological macromolecule","protein|proteins:1;carbohydrate|polysaccharide:2;lipid|fat:3;nucleic acid|dna|rna:3","The four classes are proteins, carbohydrates, lipids and nucleic acids."],
+["Organic","Name a functional group","alcohol|hydroxyl:1;carboxylic acid|carboxyl:2;amine|amino:3;ketone:4;aldehyde:4;ester:5;amide:6","The functional group decides how an organic molecule reacts."],
+["Periodic table","Name an alkali metal","sodium:1;potassium:1;lithium:2;rubidium:6;caesium|cesium:7;francium:9","Group 1 metals get more reactive going down."],
+["Bonding","Name a type of bond or intermolecular force","ionic|ionic bond:1;covalent|covalent bond:1;metallic:2;hydrogen bond:2;london forces|dispersion forces|van der waals:4;dipole-dipole:4;dative bond|coordinate bond:6","Ionic bonds transfer electrons, covalent bonds share them."],
+["Acids & bases","Name a strong acid","hydrochloric acid|hcl:1;sulfuric acid|sulphuric acid|h2so4:1;nitric acid|hno3:1;hydrobromic acid|hbr:5;hydroiodic acid|hi:6;perchloric acid|hclo4:8","Strong acids dissociate completely in water."],
+["Kinetics","Name a factor that affects reaction rate","temperature:1;concentration:1;catalyst:2;surface area:2;pressure:3;light:6","More frequent, more energetic collisions mean a faster reaction."],
+["Analysis","Name an analytical technique","chromatography:1;titration:2;mass spectrometry|mass spec:3;infrared spectroscopy|ir:3;nmr:3;uv-vis spectroscopy:5;atomic absorption spectroscopy:7;x-ray crystallography:7","Spectroscopy uses radiation to reveal structure."],
+["Atomic structure","Name a type of atomic orbital","s|s orbital:1;p|p orbital:1;d|d orbital:2;f|f orbital:4","Each orbital type has its own 3D shape."],
+["Nuclear","Name a type of radioactive decay","alpha|alpha decay:1;beta|beta decay:1;gamma|gamma decay:2;positron emission|beta plus:7;electron capture:8","Unstable nuclei emit radiation to become stable."],
+["Subatomic","Name a type of quark","up|up quark:6;down|down quark:6;strange|strange quark:8;charm|charm quark:9;top|top quark:9;bottom|bottom quark:9","A proton is two up quarks and one down quark."]];
 const $=s=>document.querySelector(s);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
 function lev(a,b){const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;
 for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]}
 const today=new Date().toISOString().slice(0,10);
-const day=Math.floor(Date.now()/864e5);
-function built(){return{date:today,questions:B.map((lv,L)=>{const r=lv[(day+L)%3];
-return{level:L+1,topic:r[0],q:r[1],info:r[3],answers:r[2].split(";").map(a=>{const k=a.lastIndexOf(":");return{n:a.slice(0,k).split("|"),p:+a.slice(k+1)}})}})}}
-function match(q,g){g=norm(g);if(!g)return null;return q.answers.find(a=>a.n.some(n=>{n=norm(n);return n==g||(g.length>4&&lev(n,g)<=1)}))||null}
-let P,i=0,tries=2,score=0,res=[];
-const key="cd-"+today;
-function show(){
-const q=P.questions[i];
-$("#g").innerHTML=`<div class="bar"><i style="width:${i*10}%"></i></div><span class="badge">Level ${q.level} · ${q.topic}</span>
-<div class="ico">${ICO[q.level-1]||"🧪"}</div><h3>${q.q}</h3>
-<input id="a" autocomplete="off" autocapitalize="off" placeholder="Type your answer…">
-<button id="s">Check</button><button class="g" id="k">Skip</button>
-<p id="m">Tries left: ${tries} · rarer answers = more points!</p>`;
-$("#a").onkeydown=e=>{if(e.key=="Enter")submit()};$("#s").onclick=submit;$("#k").onclick=()=>reveal(null);}
+const built=()=>({date:today,questions:B.map((r,L)=>({level:L+1,topic:r[0],q:r[1],info:r[3],answers:r[2].split(";").map(a=>{const k=a.lastIndexOf(":");return{n:a.slice(0,k).split("|"),p:+a.slice(k+1)}})}))});
+const match=(q,g)=>{g=norm(g);if(!g)return null;return q.answers.find(a=>a.n.some(n=>{n=norm(n);return n==g||(g.length>4&&lev(n,g)<=1)}))||null};
+let P,i=0,tries=2,score=0,res=[];const key="cd2-"+today;
+function dots(){$("#dots").innerHTML=[...Array(10)].map((_,k)=>`<i style="${res[k]!==undefined?"background:"+(res[k]<0?"#555":T[res[k]].c):k==i?"background:#fff8":""}"></i>`).join("")}
+function show(){const q=P.questions[i];dots();$("#mag").textContent="×40 · FOCUS";
+$("#f").innerHTML='<div class="none">Insert sample</div>';
+$("#g").innerHTML=`<span class="tag" style="color:#8fa3bd">Level ${q.level} · ${q.topic}</span><h3>${q.q}</h3>
+<div class="slide"><b>SAMPLE PALETTE</b><input id="a" autocomplete="off" autocapitalize="off" placeholder="Write your answer…"></div>
+<button id="s">Place under lens</button><button class="g" id="k">Skip</button><p class="msg" id="m">Tries left: ${tries} · the rarer the answer, the deeper you see</p>`;
+$("#a").onkeydown=e=>{if(e.key=="Enter")submit()};$("#s").onclick=submit;$("#k").onclick=()=>reveal(null)}
 function submit(){const q=P.questions[i],h=match(q,$("#a").value);if(h)return reveal(h);
-tries--;if(tries<=0)return reveal(null);$("#m").innerHTML=`<span class="bad">Not on the list!</span> Tries left: ${tries}`;$("#a").value="";}
-function reveal(h){const q=P.questions[i];if(h)score+=h.p;res.push(h?(h.p>=6?"🟩":h.p>=3?"🟨":"🟧"):"⬛");
-$("#g").innerHTML=`<span class="badge">Level ${q.level} · ${q.topic}</span><h3>${q.q}</h3>
-<p class="${h?"ok":"bad"}">${h?"Yes! +"+h.p+" points ⭐":"No points this time"}</p>
-<ul>${q.answers.map(a=>`<li>${a.n[0]} <b>(${a.p})</b></li>`).join("")}</ul><p>💡 ${q.info}</p>
-<button id="n">${i==9?"Finish 🎉":"Next ➜"}</button>`;
-$("#n").onclick=()=>{i++;tries=2;i>9?end():show()};}
-function end(){
-let st=+localStorage.getItem("cd-n")||0,last=localStorage.getItem("cd-d");
+tries--;if(tries<=0)return reveal(null);$("#m").innerHTML=`Nothing under the lens… tries left: ${tries}`;$("#a").value=""}
+function reveal(h){const q=P.questions[i];let t=-1;
+if(h){t=tier(h.p);score+=h.p;$("#f").innerHTML=sp(t);$("#mag").innerHTML=`<span style="color:${T[t].c}">${T[t].m} · ${T[t].n.toUpperCase()}</span>`}
+else{$("#f").innerHTML='<div class="none">No specimen found</div>';$("#mag").textContent="×40"}
+res.push(t);dots();
+$("#g").innerHTML=`${h?`<span class="tag" style="color:${T[t].c}">${T[t].t} · +${h.p} pts</span>`:`<span class="tag" style="color:#8fa3bd">No points</span>`}<h3>${q.q}</h3>
+<ul>${q.answers.map(a=>`<li><span>${a.n[0]}</span><span style="color:${T[tier(a.p)].c}">${T[tier(a.p)].n} · ${a.p}</span></li>`).join("")}</ul>
+<p class="i">💡 ${q.info}</p><button id="n">${i==9?"Finish":"Next sample"}</button>`;
+$("#n").onclick=()=>{i++;tries=2;i>9?end():show()}}
+function end(){let st=+localStorage.getItem("cd-n")||0,last=localStorage.getItem("cd-d");
 if(last!=today){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);st=last==y?st+1:1;localStorage.setItem("cd-n",st);localStorage.setItem("cd-d",today)}
-localStorage.setItem(key,JSON.stringify({score,res}));
-$("#g").innerHTML=`<h3 style="text-align:center">🎉 Done! Score: ${score}</h3><p style="font-size:1.8rem;text-align:center">${res.join("")}</p>
-<p style="text-align:center">🔥 Streak: ${st} day(s)<br>Come back tomorrow for new questions!</p>
-<div style="text-align:center"><button id="c">Copy my result</button></div>`;
-$("#c").onclick=()=>navigator.clipboard.writeText(`ChemDaily ${today}\n${res.join("")}\nScore: ${score}`);
-for(let k=0;k<40;k++){const s=document.createElement("span");s.className="c";s.textContent=["⚛️","🧪","✨","🧬"][k%4];s.style.left=Math.random()*95+"%";s.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(s);}
-}
+localStorage.setItem(key,JSON.stringify({score,res}));dots();
+const em=res.map(t=>t<0?"⬛":T[t].e).join(""),best=Math.max(...res);
+$("#f").innerHTML=best>=0?sp(best):'<div class="none">Come back tomorrow</div>';$("#mag").textContent=best>=0?"YOUR DEEPEST FIND":"";
+$("#g").innerHTML=`<h3>Score: ${score}</h3><p style="font-size:1.7rem;margin:6px">${em}</p><p class="msg">🔥 Streak: ${st} day(s) · New samples tomorrow</p><button id="c">Copy result</button>`;
+$("#c").onclick=()=>navigator.clipboard.writeText(`ChemDaily ${today}\n${em}\nScore: ${score}`)}
 (async()=>{P=built();
 try{const r=await fetch("puzzles/"+today+".json");if(r.ok){const d=await r.json();if(d.questions&&d.questions.length==10)P=d}}catch(e){}
 $("#d").textContent=today;
-try{const s=localStorage.getItem(key);if(s){const d=JSON.parse(s);score=d.score;res=d.res;return end()}}catch(e){}
+try{const s=localStorage.getItem(key);if(s){const d=JSON.parse(s);score=d.score;res=d.res;i=10;return end()}}catch(e){}
 show()})();
 </script></body></html>
