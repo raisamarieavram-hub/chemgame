@@ -82,8 +82,7 @@ $("#g").innerHTML=`<div class="bar"><i style="width:${i*10}%"></i></div><span cl
 <div class="ico">${ICO[q.level-1]||"🧪"}</div><h3>${q.q}</h3>
 <input id="a" autocomplete="off" autocapitalize="off" placeholder="Type your answer…">
 <button id="s">Check</button><button class="g" id="k">Skip</button>
-<p id="m">Tries left: ${tries} · rarer answers = more points!</p>`;
-$("#a").onkeydown=e=>e.key=="Enter"&&submit();$("#s").onclick=submit;$("#k").onclick=()=>reveal(null);}
+<p id="m">Tries left: ${tries} · rarer answers = more points!</$("#a").onkeydown=e=>{if(e.key=="Enter")submit()};$("#s").onclick=submit;$("#k").onclick=()=>reveal(null);}
 function submit(){const q=P.questions[i],h=match(q,$("#a").value);if(h)return reveal(h);
 tries--;if(tries<=0)return reveal(null);$("#m").innerHTML=`<span class="bad">Not on the list!</span> Tries left: ${tries}`;$("#a").value="";}
 function reveal(h){const q=P.questions[i];if(h)score+=h.p;res.push(h?(h.p>=6?"🟩":h.p>=3?"🟨":"🟧"):"⬛");
